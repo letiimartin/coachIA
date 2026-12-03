@@ -5,8 +5,10 @@
  * apariencia mientras no haya modo oscuro.
  */
 import React, { useCallback, useState } from 'react';
-import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 
 import { athleteApi } from '../../api/athleteApi';
 import { errorText } from '../../api/errors';
@@ -35,6 +37,16 @@ const RETURN_REASONS: Record<string, string> = {
   access_denied: 'has denegado el acceso en Wahoo.',
   token_exchange: 'no se ha podido completar la autorización con Wahoo.',
 };
+
+/** URL a la que redirige la API en el móvil (`APP_RETURN_URL_MOBILE`). */
+const MOBILE_RETURN_URL = 'letismartcoach://integrations';
+
+/** Lee `provider`, `status` y `reason` de la URL de vuelta, igual que el enlace profundo. */
+function returnParams(url: string): Props['route']['params'] {
+  const { queryParams } = Linking.parse(url);
+  const text = (v: unknown) => (typeof v === 'string' ? v : undefined);
+  return { provider: text(queryParams?.provider), status: text(queryParams?.status), reason: text(queryParams?.reason) };
+}
 
 function returnMessage(params: Props['route']['params']): string | null {
   if (params?.provider !== 'wahoo' || !params.status) return null;
@@ -85,8 +97,16 @@ export default function IntegrationsScreen({ navigation, route }: Props) {
     run('connect', async () => {
       // La API firma el `state`, recibe el callback y redirige de vuelta a esta pantalla.
       const { authorize_url } = await integrationsApi.wahooAuthorizeUrl(Platform.OS === 'web' ? 'web' : 'mobile');
-      if (Platform.OS === 'web' && typeof window !== 'undefined') window.location.assign(authorize_url);
-      else await Linking.openURL(authorize_url);
+      if (Platform.OS === 'web' && typeof window !== 'undefined') {
+        window.location.assign(authorize_url);
+        return;
+      }
+      // Sesión de autenticación del sistema: captura la redirección a `letismartcoach://` aunque el
+      // esquema no esté registrado (Expo Go), y nos devuelve la URL con el resultado.
+      const result = await WebBrowser.openAuthSessionAsync(authorize_url, MOBILE_RETURN_URL);
+      // Si se cancela o se cierra no hay mensaje: sólo se recarga el estado.
+      if (result.type === 'success') setInfo(returnMessage(returnParams(result.url)));
+      await reload();
     });
 
   const sync = () =>
