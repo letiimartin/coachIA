@@ -20,17 +20,17 @@
     "@supabase/supabase-js": "^2.91.0",
     "axios": "^1.13.2",
     "base-64": "^1.0.0",
-    "expo": "~55.0.32",
-    "expo-font": "~55.0.8",
-    "expo-linking": "~55.0.17",
-    "expo-status-bar": "~55.0.6",
+    "expo": "~56.0.0",
+    "expo-font": "~56.0.7",
+    "expo-linking": "~56.0.19",
+    "expo-status-bar": "~56.0.4",
     "lucide-react-native": "^0.562.0",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "react-native": "0.83.10",
-    "react-native-safe-area-context": "^5.6.2",
-    "react-native-screens": "~4.23.0",
-    "react-native-svg": "15.15.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-svg": "15.15.4",
     "react-native-url-polyfill": "^3.0.0",
     "react-native-web": "^0.21.0"
   },
@@ -38,6 +38,11 @@
   "devDependencies": {
     "@types/react": "~19.2.10",
     "openapi-typescript": "^7.13.0",
-    "typescript": "~5.9.2"
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }
