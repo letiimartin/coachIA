@@ -15,6 +15,7 @@ import {
   TextInput,
   View,
   type KeyboardTypeOptions,
+  type ScrollViewInstance,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -30,7 +31,7 @@ type ScreenProps = {
   /** Barra fija al pie, fuera del desplazamiento (acciones de la sesión). */
   footer?: React.ReactNode;
   /** Para desplazar la pantalla desde fuera (p. ej. ir al final desde el pie). */
-  scrollRef?: React.RefObject<ScrollView | null>;
+  scrollRef?: React.RefObject<ScrollViewInstance | null>;
   onBack?: () => void;
   right?: React.ReactNode;
   children: React.ReactNode;
@@ -45,7 +46,7 @@ type ScreenProps = {
 
 /** Pantalla con barra sin fondo (volver y acciones) y título grande que se desplaza con el contenido. */
 export function Screen({ title, eyebrow, footer, scrollRef, onBack, right, children, refreshing, onRefresh, error, onDismissError, mockBanner = true }: ScreenProps) {
-  const ownScroll = useRef<ScrollView>(null);
+  const ownScroll = useRef<ScrollViewInstance>(null);
   const scroll = scrollRef ?? ownScroll;
   useEffect(() => {
     if (error) scroll.current?.scrollTo({ y: 0, animated: true });

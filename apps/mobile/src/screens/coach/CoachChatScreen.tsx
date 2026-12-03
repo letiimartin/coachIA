@@ -11,7 +11,7 @@
  *   muestra a la atleta: es cosa de los desarrolladores.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, type NavigationProp, type ParamListBase, type RouteProp } from '@react-navigation/native';
 
@@ -57,7 +57,7 @@ export default function CoachChatScreen({ navigation, route }: Props) {
   const busy = useRef(false);
   // Abriendo la toma de contacto o esperando una respuesta (un envío fallido no bloquea).
   busy.current = opening || (pending !== null && pending.error === null);
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
 
   const show = useCallback((conv: ConversationOut | null, msgs: MessageOut[], pend: MemoryOut[]) => {
     setConversation(conv);
