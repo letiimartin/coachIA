@@ -12,8 +12,7 @@ import {
   Text,
   TextInput,
   View,
-  type NativeSyntheticEvent,
-  type TextInputKeyPressEventData,
+  type TextInputKeyPressEvent,
 } from 'react-native';
 
 import type { MessageOrigin } from '../api/types';
@@ -152,9 +151,9 @@ type ComposeBarProps = {
 /** Caja de texto fija abajo. En web, Intro envía y Mayús+Intro hace salto de línea. */
 export function ComposeBar({ value, onChangeText, onSend, editable = true, busy, placeholder = 'Cuéntame qué ha cambiado…' }: ComposeBarProps) {
   const canSend = editable && !busy && value.trim().length > 0;
-  const onKeyPress = (e: NativeSyntheticEvent<TextInputKeyPressEventData>) => {
+  const onKeyPress = (e: TextInputKeyPressEvent) => {
     if (Platform.OS !== 'web') return;
-    const event = e.nativeEvent as TextInputKeyPressEventData & { shiftKey?: boolean };
+    const event = e.nativeEvent as TextInputKeyPressEvent['nativeEvent'] & { shiftKey?: boolean };
     if (event.key === 'Enter' && !event.shiftKey) {
       e.preventDefault();
       if (canSend) onSend();

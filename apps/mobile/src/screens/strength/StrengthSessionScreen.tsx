@@ -12,7 +12,7 @@
  *   actividad de fuerza y, con RPE, calcula su carga `session_rpe`. Sin RPE no hay carga (#52).
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { errorText } from '../../api/errors';
@@ -64,7 +64,7 @@ function minutesSince(startedAt: string | null): number | null {
 
 export default function StrengthSessionScreen({ navigation, route }: Props) {
   const { id } = route.params;
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const [workout, setWorkout] = useState<StrengthWorkoutOut | null>(null);
   const [drafts, setDraftsState] = useState<Drafts>({});
